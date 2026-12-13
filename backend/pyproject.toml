@@ -1,0 +1,17 @@
+[project]
+name = "doctriage-backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "pypdf",
+    "python-multipart",
+    "pytest",
+    "httpx",
+    "jinja2",
+    "faker",
+    "google-genai",
+    "python-dotenv",
+]
