@@ -89,3 +89,19 @@ class TriageResult(BaseModel):
         default_factory=list,
         description="1 to 3 exact verbatim German sentences from the letter supporting the classification and urgency.",
     )
+class CitationCheck(BaseModel):
+        quote: str
+        verified: bool
+        field: str  # e.g., "deadline", "amount_due", or "key_evidence"
+
+class TriageResponse(BaseModel):
+        """API response returned by FastAPI after citation verification."""
+
+        result: TriageResult
+        citations: list[CitationCheck] = Field(default_factory=list)
+        citation_pass_rate: float = Field(
+            ...,
+            description="Fraction of extracted quotes verified verbatim in the source text (0.0 to 1.0).",
+        )
+        source_char_count: int
+
