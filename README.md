@@ -40,6 +40,16 @@ Evaluated via `eval/run_eval.py` against `eval/data/dataset.jsonl` (`mahnung`: 1
   - 1 `behoerde` letter (14-day deadline) was escalated from `medium` to `high` due to penalty wording (*"kann Ihr Antrag abgelehnt werden"*).
 
 ---
+---
+
+### Run with Docker
+```bash
+cp .env.example .env   # add your LLM_API_KEY
+docker compose up --build
+```
+API docs will be available at `[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)`.
+
+---
 
 ## Project Structure
 
@@ -53,6 +63,8 @@ doctriage/
 │   │   └── schemas.py       # Pydantic v2 models & enums
 │   ├── tests/
 │   │   └── test_pipeline.py # Offline pytest suite (7 passing tests)
+│   ├── .dockerignore
+│   ├── Dockerfile
 │   └── pyproject.toml       # Managed with uv (Python 3.13+)
 ├── eval/
 │   ├── generate_letters.py  # Jinja2 + Faker (de_DE) synthetic dataset generator
@@ -61,8 +73,6 @@ doctriage/
 │   └── results/             # baseline & v2 evaluation logs (.json / .md)
 ├── android/                 # Planned Kotlin / Jetpack Compose client (RTL Arabic UI)
 ├── .env.example             # Environment variable template (API key excluded)
+├── docker-compose.yml
 └── README.md
-
-### Run with Docker
-```bash
-docker compose up --build
+```
