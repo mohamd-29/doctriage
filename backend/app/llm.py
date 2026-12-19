@@ -19,16 +19,16 @@ Your job is to extract structured information from German letters and translate 
 
 STRICT RULES:
 1. Verbatim Evidence Quotes: Every `evidence_quote` and `key_evidence_quotes` entry MUST be an exact, character-for-character substring copied directly from the input German letter. Never paraphrase, translate, or fix typos inside evidence quotes.
-2. No Hallucinated Data: Only extract deadlines and monetary amounts explicitly stated in the text. If a deadline has no exact calendar date, set `date` to null. If no amounts are due, return an empty list `[]`.
+2. No Hallucinated Data: Only extract deadlines and monetary amounts explicitly stated in the text (including principal amounts, fees, and total amounts). If a deadline has no exact calendar date, set `date` to null. If no amounts are due, return an empty list `[]`.
 3. Bilingual Clarity: Write `summary_en`, `summary_ar`, `action_items_en`, and `action_items_ar` in plain, accessible language so a newcomer in Germany immediately understands what the letter means and what steps to take next.
-4. Urgency Calibration:
-   - `high`: Immediate deadline (7 days or less), overdue notice (Mahnung), contract termination (Kündigung), or legal/financial penalty warning.
-   - `medium`: Action or payment required within 8 to 30 days.
-   - `low`: Informational letter or deadline more than 30 days away.
+4. Urgency Calibration (Follow strictly):
+   - `high`: Overdue payment notice (`Mahnung`), ANY contract termination or cancellation confirmation (`Kündigung`), OR any letter with an explicit deadline of 7 days or less from the letter date.
+   - `medium`: Non-termination action or payment required within 8 to 30 days from the letter date (including government requests like `Aufforderung zur Mitwirkung` whose deadline is 8–30 days away).
+   - `low`: Informational letters with no action required, OR contract adjustments (`Vertragsanpassung`) taking effect more than 30 days from the letter date.
 """.strip()
 
 _TRANSIENT_STATUS_CODES = {429, 500, 502, 503, 504}
-_FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview"]
+_FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
 
 
 class LLMExtractionError(Exception):
